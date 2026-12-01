@@ -3,7 +3,8 @@ import { Plus, X } from 'lucide-vue-next'
 import { COUNTRIES, postalLabel, postalOk, regionLabel, regionsFor } from '@/lib/regions'
 import { matchRegion, type AddressSuggestion } from '@/lib/address'
 import AddressSearch from '@/components/ui/AddressSearch.vue'
-import { resetRegions, type ContractorFormState } from '@/lib/contractors'
+import { resetRegions, SHIFT_OPTIONS, type ContractorFormState } from '@/lib/contractors'
+import type { ShiftKey } from '@/types'
 
 /** The fields both the admin form and the public sign-up form share. */
 const form = defineModel<ContractorFormState>({ required: true })
@@ -23,6 +24,12 @@ function toggleCategory(id: string) {
   const i = form.value.category_ids.indexOf(id)
   if (i >= 0) form.value.category_ids.splice(i, 1)
   else form.value.category_ids.push(id)
+}
+
+function toggleShift(k: ShiftKey) {
+  const i = form.value.shifts.indexOf(k)
+  if (i >= 0) form.value.shifts.splice(i, 1)
+  else form.value.shifts.push(k)
 }
 </script>
 
@@ -112,18 +119,26 @@ function toggleCategory(id: string) {
     </fieldset>
 
     <fieldset>
-      <legend class="label">Where you work <span class="opt">(optional)</span></legend>
+      <legend class="label">Where would you like to work? <span class="opt">(optional)</span></legend>
       <div v-for="(a, i) in form.areas" :key="i" class="area">
         <select v-model="a.region" class="select" :aria-label="`${regionLabel(form.country)} for area ${i + 1}`">
           <option value="" disabled>{{ regionLabel(form.country) }}</option>
           <option v-for="r in regionsFor(form.country)" :key="r" :value="r">{{ r }}</option>
         </select>
-        <input v-model="a.city" class="input" maxlength="80" placeholder="City (empty = whole area)" :aria-label="`City for area ${i + 1}`" />
+        <input v-model="a.city" class="input" maxlength="80" placeholder="What city would you like to work in? (empty = whole area)" :aria-label="`City you would like to work in, area ${i + 1}`" />
         <button type="button" class="icon-btn" :aria-label="`Remove area ${i + 1}`" @click="form.areas.splice(i, 1)"><X :size="16" /></button>
       </div>
       <button type="button" class="btn btn-ghost btn-sm" :disabled="form.areas.length >= 30" @click="form.areas.push({ region: form.region, city: '' })"><Plus :size="15" /> Add an area</button>
       <p v-if="errors.areas" class="err-text">{{ errors.areas }}</p>
-      <p v-else class="hint">Leave the city empty to cover the whole province or state.</p>
+      <p v-else class="hint">Choose the {{ regionLabel(form.country).toLowerCase() }}, then type the city. Leave the city empty to cover the whole {{ regionLabel(form.country).toLowerCase() }}.</p>
+    </fieldset>
+
+    <fieldset v-if="form.type === 'individual'">
+      <legend class="label">Part-time shifts <span class="opt">(optional)</span></legend>
+      <div class="chips">
+        <button v-for="s in SHIFT_OPTIONS" :key="s.key" type="button" class="chip" :class="{ on: form.shifts.includes(s.key) }" :aria-pressed="form.shifts.includes(s.key)" @click="toggleShift(s.key)">{{ s.label }} · {{ s.time }}</button>
+      </div>
+      <p v-if="errors.shifts" class="err-text">{{ errors.shifts }}</p>
     </fieldset>
 
     <div>

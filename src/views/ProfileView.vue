@@ -8,6 +8,7 @@ import { confirm } from '@/composables/useConfirm'
 import { toast } from '@/composables/useToast'
 import { useAuthStore } from '@/stores/auth'
 import UserAvatar from '@/components/ui/UserAvatar.vue'
+import NotificationPrefs from '@/components/notifications/NotificationPrefs.vue'
 import type { AdminUser } from '@/types'
 
 type Profile = AdminUser & { last_login_at?: string | null; created_at?: string | null }
@@ -118,7 +119,7 @@ async function savePassword() {
 
 <template>
   <div class="page">
-    <div class="page-head"><div><h1>My profile</h1><p>Your details, photo and password.</p></div></div>
+    <div class="page-head"><div><h1>My profile</h1><p>Your details, photo, alerts and password.</p></div></div>
 
     <div v-if="loading" class="stack"><div class="card pad"><span class="skeleton" style="height: 84px; width: 84px; border-radius: 50%" /><span class="skeleton" style="height: 18px; width: 40%; margin-top: 14px" /></div></div>
     <div v-else-if="loadError" class="card empty"><AlertCircle :size="28" /><p>{{ loadError }}</p><button type="button" class="btn btn-ghost" @click="load">Try again</button></div>
@@ -161,6 +162,9 @@ async function savePassword() {
         </div>
         <div class="actions"><button type="submit" class="btn btn-primary" :disabled="info.saving || !infoChanged"><Loader2 v-if="info.saving" :size="16" class="spin" /> Save changes</button></div>
       </form>
+
+      <!-- alerts -->
+      <NotificationPrefs />
 
       <!-- password -->
       <form class="card pad form" novalidate @submit.prevent="savePassword">

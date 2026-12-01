@@ -46,6 +46,7 @@ const router = createRouter({
         { path: 'notifications', name: 'notifications', component: () => import('@/views/NotificationsView.vue'), meta: { title: 'Notifications' } },
         { path: 'settings', name: 'settings', component: () => import('@/views/SettingsView.vue'), meta: { title: 'Settings', permission: 'settings.view' } },
         { path: 'app-versions', name: 'app-versions', component: () => import('@/views/AppVersionsView.vue'), meta: { title: 'App versions', permission: 'settings.view' } },
+        { path: 'trainings', name: 'trainings', component: () => import('@/views/TrainingsView.vue'), meta: { title: 'Trainings', permission: 'trainings.view' } },
         { path: 'forbidden', name: 'forbidden', component: () => import('@/views/ForbiddenView.vue'), meta: { title: 'No access' } },
       ],
     },

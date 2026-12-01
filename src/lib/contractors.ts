@@ -1,20 +1,22 @@
-import type { CountryCode, DocKind, ContractorDetail, ContractorStatus, ContractorType } from '@/types'
+import type { CountryCode, DocKind, ContractorDetail, ShiftKey, ContractorStatus, ContractorType } from '@/types'
 import { postalOk, regionsFor } from './regions'
 
 export interface ContractorFormState {
   type: ContractorType; name: string; contact_name: string; email: string; phone: string
   country: CountryCode; address_line1: string; city: string; region: string; postal_code: string
+  shifts: ShiftKey[]
   tax_number: string; about: string; category_ids: string[]; areas: { region: string; city: string }[]
 }
 
 export const blankContractorForm = (): ContractorFormState => ({
   type: 'company', name: '', contact_name: '', email: '', phone: '', country: 'CA', address_line1: '', city: '', region: '',
-  postal_code: '', tax_number: '', about: '', category_ids: [], areas: [],
+  postal_code: '', tax_number: '', about: '', category_ids: [], areas: [], shifts: [],
 })
 
 export const formFromContractor = (p: ContractorDetail): ContractorFormState => ({
   type: p.type, name: p.name, contact_name: p.contact_name, email: p.email, phone: p.phone, country: p.country,
   address_line1: p.address_line1, city: p.city, region: p.region, postal_code: p.postal_code, tax_number: p.tax_number ?? '',
+  shifts: p.shifts ?? [],
   about: p.about ?? '', category_ids: p.categories.map((c) => c.id), areas: p.areas.map((a) => ({ region: a.region, city: a.city ?? '' })),
 })
 
@@ -40,6 +42,7 @@ export function contractorBody(f: ContractorFormState): Record<string, unknown> 
     city: f.city.trim(), region: f.region, postal_code: f.postal_code.trim().toUpperCase(),
     tax_number: f.tax_number.trim() || null, about: f.about.trim() || null, category_ids: f.category_ids,
     areas: f.areas.filter((a) => a.region).map((a) => ({ region: a.region, city: a.city.trim() || null })),
+    shifts: f.type === 'individual' ? f.shifts : [], // only individuals have shifts
   }
 }
 
@@ -54,3 +57,9 @@ export const statusLabel: Record<ContractorStatus, string> = { pending: 'Pending
 export const statusPill: Record<ContractorStatus, string> = { pending: '', approved: 'green', suspended: 'grey', rejected: 'red' }
 export const kindLabel: Record<DocKind, string> = { id: 'Photo ID', cv: 'CV', insurance: 'Insurance', licence: 'Licence', other: 'Other' }
 export const fileSize = (n: number) => (n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`)
+
+export const SHIFT_OPTIONS: { key: ShiftKey; label: string; time: string }[] = [
+  { key: 'morning', label: 'Morning shift', time: '7:00 AM - 3:00 PM' },
+  { key: 'evening', label: 'Evening shift', time: '3:00 PM - 11:00 PM' },
+  { key: 'overnight', label: 'Overnight shift', time: '11:00 PM - 7:00 AM' },
+]

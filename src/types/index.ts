@@ -63,8 +63,10 @@ export interface ChatMessage {
   localUrl?: string
 }
 
-export type ContactType = 'phone' | 'email' | 'whatsapp'
-export interface SupportContact { id: string; type: ContactType; label: string | null; value: string; is_active: boolean; sort_order: number; updated_at?: string }
+export type ContactType =
+  | 'phone' | 'email' | 'whatsapp'
+  | 'facebook' | 'instagram' | 'x' | 'tiktok' | 'linkedin' | 'youtube' | 'telegram' | 'other'
+export interface SupportContact { id: string; type: ContactType; label: string | null; value: string; url?: string; is_active: boolean; sort_order: number; updated_at?: string }
 export interface AccountDeletion {
   id: string; user_id: string | null; name: string; email: string | null; phone: string | null
   reason: string | null; reason_label: string | null; comment: string | null
@@ -109,8 +111,10 @@ export interface ContractorDetail extends ContractorRow {
   background_status: 'not_started' | 'in_progress' | 'passed' | 'failed'
   background_checked_at: string | null
   background_notes: string | null
+  shifts?: ShiftKey[]
   verification: { ready: boolean; missing: string[]; checks: { id: boolean; cv: boolean; tax_ack: boolean; background_consent: boolean; background_check: boolean } }
 }
+export type ShiftKey = 'morning' | 'evening' | 'overnight'
 export interface ContractorSummary { pending: number; approved: number; suspended: number; rejected: number; total: number }
 export interface ContractorCampaign { id: string; name: string; code: string; scans: number; signups: number; is_active: boolean; created_at: string }
 export interface JoinOptions { categories: { id: string; name: string }[]; countries: { code: CountryCode; name: string }[]; ref_valid: boolean }

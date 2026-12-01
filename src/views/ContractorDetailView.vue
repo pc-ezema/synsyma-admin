@@ -9,7 +9,7 @@ import { toast } from '@/composables/useToast'
 import { useAuthStore } from '@/stores/auth'
 import { formatDateTime } from '@/lib/format'
 import { countryName } from '@/lib/regions'
-import { fileSize, kindLabel, statusLabel, statusPill } from '@/lib/contractors'
+import { fileSize, kindLabel, SHIFT_OPTIONS, statusLabel, statusPill } from '@/lib/contractors'
 import Modal from '@/components/ui/Modal.vue'
 import ContractorEditModal from '@/components/contractors/ContractorEditModal.vue'
 import ContractorVerificationCard from '@/components/contractors/ContractorVerificationCard.vue'
@@ -36,6 +36,7 @@ const categories = ref<{ id: string; name: string }[]>([])
 const busy = ref(false)
 
 const approveHint = computed(() => (p.value && !p.value.verification.ready ? `Still needed: ${p.value.verification.missing.join(', ')}` : undefined))
+const chosenShifts = computed(() => SHIFT_OPTIONS.filter((o) => p.value?.shifts?.includes(o.key)))
 
 async function load() {
   loading.value = true; error.value = ''
@@ -171,6 +172,11 @@ async function removeDoc(d: ContractorDoc) {
           <h3>Covers</h3>
           <ul v-if="p.areas.length" class="areas"><li v-for="a in p.areas" :key="a.id">{{ a.city ? `${a.city}, ` : '' }}{{ a.region }}<small v-if="!a.city"> (whole area)</small></li></ul>
           <p v-else class="muted">No areas listed. Their home city is {{ p.city }}.</p>
+          <template v-if="p.type === 'individual'">
+            <h3>Part-time shifts</h3>
+            <ul v-if="chosenShifts.length" class="areas"><li v-for="s in chosenShifts" :key="s.key">{{ s.label }}<small> ({{ s.time }})</small></li></ul>
+            <p v-else class="muted">No shifts chosen.</p>
+          </template>
           <h3>Commission</h3>
           <p>{{ p.commission_percent !== null ? `${p.commission_percent}% for this contractor` : 'Platform default' }}</p>
           <template v-if="p.admin_notes"><h3>Private notes</h3><p class="about">{{ p.admin_notes }}</p></template>

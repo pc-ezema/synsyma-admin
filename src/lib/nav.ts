@@ -1,4 +1,4 @@
-import { Building2, Layers, LayoutDashboard, LifeBuoy, Image, Star, Tag, CalendarCheck, MessageSquare, QrCode, Receipt, Settings, ShieldCheck, SlidersHorizontal, UserCircle, UserCog, UserMinus, Users, Wallet, Wrench } from 'lucide-vue-next'
+import { Building2, Layers, LayoutDashboard, LifeBuoy, Image, Star, Tag, CalendarCheck, MessageSquare, QrCode, Receipt, Settings, ShieldCheck, SlidersHorizontal, UserCircle, UserCog, UserMinus, Users, Wallet, Wrench, PlayCircle } from 'lucide-vue-next'
 import type { Component } from 'vue'
 
 export interface NavItem { to: string; label: string; icon: Component; permission?: string | string[]; badge?: 'chat' }
@@ -14,6 +14,7 @@ export const navGroups: NavGroup[] = [
       { to: '/campaigns', label: 'QR codes', icon: QrCode, permission: 'campaigns.view' },
       { to: '/profile', label: 'Profiles', icon: UserCircle, permission: 'profiles.view' },
       { to: '/services', label: 'Services', icon: Wrench, permission: 'services.view' },
+      { to: '/trainings', label: 'Trainings', icon: PlayCircle, permission: 'trainings.view' },
       { to: '/categories', label: 'Categories', icon: Layers, permission: 'categories.view' },
       { to: '/bookings', label: 'Bookings', icon: CalendarCheck, permission: 'bookings.view' },
       { to: '/payments', label: 'Payments', icon: Receipt, permission: 'bookings.view' },
