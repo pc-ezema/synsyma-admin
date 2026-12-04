@@ -19,7 +19,7 @@ const groups = computed(() =>
 <template>
   <aside id="sidebar" class="sidebar" :class="{ open: ui.sidebarOpen }" aria-label="Main navigation">
     <div class="top">
-      <RouterLink to="/" class="brand"><BrandMark :size="34" /><span>Synsyma</span></RouterLink>
+      <RouterLink to="/" class="brand"><BrandMark :size="34" /></RouterLink>
       <button class="icon-btn close" type="button" aria-label="Close menu" @click="ui.closeSidebar()"><X :size="18" /></button>
     </div>
 
@@ -46,7 +46,7 @@ const groups = computed(() =>
   --text: #fff; --text-dim: rgba(255, 255, 255, 0.72); --text-mute: rgba(255, 255, 255, 0.56); --line: rgba(255, 255, 255, 0.08);
   color: #fff; position: fixed; inset: 0 auto 0 0; z-index: 40; width: var(--sidebar-w);
   display: flex; flex-direction: column; gap: 8px; padding: 18px 14px;
-  background: linear-gradient(180deg, #071d52, #04143B); border-right: 1px solid var(--line);
+  background: linear-gradient(180deg, #071d52, #011751); border-right: 1px solid var(--line);
   transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .top { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 18px; }

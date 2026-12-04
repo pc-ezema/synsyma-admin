@@ -68,7 +68,7 @@ async function submit() {
 <template>
   <div class="login">
     <aside class="showcase">
-      <div class="brand"><BrandMark :size="40" /><span>Synsyma</span></div>
+      <div class="brand"><BrandMark :size="40" /></div>
 
       <div class="pitch">
         <p class="pitch-title">Every user, message and signup in one view.</p>

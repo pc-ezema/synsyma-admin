@@ -2,7 +2,7 @@
 
 :root {
   /* Synsyma brand */
-  --syn-navy: #04143B;
+  --syn-navy: #011751;
   --syn-blue-dark: #0066FF;
   --syn-blue-light: #00C2FF;
   --syn-green-lime: #8EF500;
@@ -18,7 +18,7 @@
   --page: #f5f8fd;
   --surface: #ffffff;
   --line: rgba(4, 20, 59, 0.1);
-  --text: #04143B;
+  --text: #011751;
   --text-dim: rgba(4, 20, 59, 0.74);
   --text-mute: rgba(4, 20, 59, 0.6);
   --blue-ink: #0066FF;   /* links and text on white */

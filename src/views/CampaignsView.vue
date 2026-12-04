@@ -25,7 +25,7 @@ const linkFor = (c: ContractorCampaign) => `${base}/?ref=${c.code}`
 
 async function draw(c: ContractorCampaign) {
   if (images[c.code]) return
-  try { images[c.code] = await QRCode.toDataURL(linkFor(c), { width: 640, margin: 2, errorCorrectionLevel: 'M', color: { dark: '#04143B', light: '#FFFFFF' } }) }
+  try { images[c.code] = await QRCode.toDataURL(linkFor(c), { width: 640, margin: 2, errorCorrectionLevel: 'M', color: { dark: '#011751', light: '#FFFFFF' } }) }
   catch { /* the card shows the link without a picture */ }
 }
 async function load() {

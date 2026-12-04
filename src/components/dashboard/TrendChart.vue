@@ -95,5 +95,5 @@ svg { display: block; width: 100%; height: auto; overflow: visible; touch-action
 .line { fill: none; stroke: var(--blue, #0066ff); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
 .cursor { stroke: var(--text-mute, #6b7280); stroke-width: 1; stroke-dasharray: 3 3; }
 .dot { fill: #fff; stroke: var(--blue, #0066ff); stroke-width: 2.2; }
-.tip { position: absolute; top: -6px; transform: translateX(-50%); padding: 5px 10px; font-size: 12.5px; font-weight: 600; color: #fff; background: var(--navy, #04143b); border-radius: 8px; white-space: nowrap; pointer-events: none; }
+.tip { position: absolute; top: -6px; transform: translateX(-50%); padding: 5px 10px; font-size: 12.5px; font-weight: 600; color: #fff; background: var(--navy, #011751); border-radius: 8px; white-space: nowrap; pointer-events: none; }
 </style>

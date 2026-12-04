@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import logoLight from '@/assets/images/logo-dark.png'
+import logoLight from '@/assets/images/logo.png'
 import logoDark from '@/assets/images/logo-dark.png'
 
 withDefaults(defineProps<{ size?: number; on?: 'dark' | 'light' }>(), {
