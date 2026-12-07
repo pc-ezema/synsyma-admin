@@ -45,7 +45,18 @@ async function turnOn() {
     else if (r === 'denied') toast.error('Alerts are blocked. Allow notifications for this site in your browser settings.')
   } catch (e) { toast.error(parseError(e).message) } finally { busy.value = false }
 }
-async function turnOff() { busy.value = true; try { await disableAdminPush(); toast.success('Browser alerts are off for this browser.') } finally { busy.value = false } }
+
+// script: flush a pending save instead of dropping it
+onBeforeUnmount(() => {
+  if (t !== undefined) { window.clearTimeout(t); void save() }
+})
+
+async function turnOff() {
+  busy.value = true
+  try { await disableAdminPush(); toast.success('Browser alerts are off for this browser.') }
+  catch (e) { toast.error(parseError(e).message) }
+  finally { busy.value = false }
+}
 </script>
 
 <template>
@@ -78,8 +89,10 @@ async function turnOff() { busy.value = true; try { await disableAdminPush(); to
 </template>
 
 <style scoped>
-.prefs { display: grid; gap: 14px; }
-.prefs h3 { display: flex; align-items: center; gap: 8px; margin: 0; }
+.prefs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
+.prefs > * { min-width: 0; }
+.prefs h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+.prefs h3 svg { box-sizing: content-box; padding: 7px; border-radius: 10px; background: rgba(4, 20, 59, 0.06); color: var(--blue-ink); }
 .hint { margin: 0; color: var(--text-mute); font-size: 14px; display: flex; align-items: center; gap: 6px; }
 .browser { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 14px; border-radius: 12px; background: rgba(0, 102, 255, 0.06); font-size: 14px; }
 .browser span { flex: 1 1 200px; }
