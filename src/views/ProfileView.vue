@@ -129,7 +129,7 @@ async function savePassword() {
       <section class="card identity">
         <div class="banner" />
         <div class="id-body">
-          <div class="av">
+          <div class="av-wrap">
             <UserAvatar :name="profile.name" :src="profile.photo_url" :size="96" />
             <span v-if="photoBusy" class="av-busy"><Loader2 :size="22" class="spin" /></span>
           </div>
@@ -237,8 +237,8 @@ async function savePassword() {
     linear-gradient(120deg, #04143b, #0c2c7a);
 }
 .id-body { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 20px; padding: 0 24px 20px; }
-.av { position: relative; flex: none; margin-top: -48px; border-radius: 50%; border: 4px solid #fff; background: #fff; box-shadow: 0 6px 18px rgba(4, 20, 59, 0.18); }
-.av-busy { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; color: #fff; background: rgba(4, 20, 59, 0.55); }
+.av-wrap { position: relative; flex: none; width: 104px; height: 104px; margin-top: -52px; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: 0 6px 18px rgba(4, 20, 59, 0.18); }
+.av-busy { position: absolute; inset: 4px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: rgba(4, 20, 59, 0.55); }
 .who { flex: 1 1 220px; min-width: 0; padding-top: 14px; }
 .who h2 { font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.2; }
 .roles { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
