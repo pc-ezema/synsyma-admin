@@ -2,12 +2,12 @@
 import logoLight from '@/assets/images/logo.png'
 import logoDark from '@/assets/images/logo-dark.png'
 
-withDefaults(defineProps<{ size?: number; on?: 'dark' | 'light' }>(), {
+withDefaults(defineProps<{ size?: number; variant?: 'light' | 'dark' }>(), {
   size: 36,
-  on: 'dark', // 'dark' = shown on a navy background
+  variant: 'light', // light logo for dark backgrounds
 })
 </script>
 
 <template>
-  <img :src="on === 'dark' ? logoLight : logoDark" :height="size" alt="Synsyma" />
+  <img :src="variant === 'dark' ? logoDark : logoLight" :height="size" alt="Synsyma" />
 </template>
