@@ -121,7 +121,7 @@ async function savePassword() {
   <div class="page">
     <div class="page-head"><div><h1>My profile</h1><p>Your details, photo, alerts and password.</p></div></div>
 
-    <div v-if="loading" class="stack"><div class="card pad"><span class="skeleton" style="height: 84px; width: 84px; border-radius: 50%" /><span class="skeleton" style="height: 18px; width: 40%; margin-top: 14px" /></div></div>
+    <div v-if="loading" class="layout"><div class="card pad"><span class="skeleton" style="height: 84px; width: 84px; border-radius: 50%" /><span class="skeleton" style="height: 18px; width: 40%; margin-top: 14px" /></div></div>
     <div v-else-if="loadError" class="card empty"><AlertCircle :size="28" /><p>{{ loadError }}</p><button type="button" class="btn btn-ghost" @click="load">Try again</button></div>
 
     <div v-else-if="profile" class="layout">
@@ -212,14 +212,16 @@ async function savePassword() {
 </template>
 
 <style scoped>
-.page { width: 100%; }
-.layout { display: grid; gap: 18px; }
+.page { width: 100%; min-width: 0; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.layout > * { min-width: 0; }
 .pad { padding: 24px; }
 .muted { color: var(--text-mute); }
 
 /* columns */
-.cols { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); align-items: start; }
-.col { display: grid; gap: 18px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
+.col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; }
+.col > * { min-width: 0; }
 @media (min-width: 1100px) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 1099px) {
   .col { display: contents; }
@@ -234,40 +236,47 @@ async function savePassword() {
     radial-gradient(circle at 88% 0%, rgba(132, 204, 22, 0.35), transparent 55%),
     linear-gradient(120deg, #04143b, #0c2c7a);
 }
-.id-body { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 20px; padding: 0 24px 20px; }
-.av { position: relative; margin-top: -48px; border-radius: 50%; border: 4px solid #fff; background: #fff; box-shadow: 0 6px 18px rgba(4, 20, 59, 0.18); }
+.id-body { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 20px; padding: 0 24px 20px; }
+.av { position: relative; flex: none; margin-top: -48px; border-radius: 50%; border: 4px solid #fff; background: #fff; box-shadow: 0 6px 18px rgba(4, 20, 59, 0.18); }
 .av-busy { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; color: #fff; background: rgba(4, 20, 59, 0.55); }
-.who { flex: 1 1 220px; min-width: 0; }
-.who h2 { font-family: var(--font-display); font-size: 22px; font-weight: 600; }
+.who { flex: 1 1 220px; min-width: 0; padding-top: 14px; }
+.who h2 { font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.2; }
 .roles { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
-.photo-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.photo-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; }
 .danger { color: var(--danger); }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 24px; margin: 0; padding: 16px 24px; border-top: 1px solid var(--line); background: rgba(4, 20, 59, 0.02); }
 .facts dt { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-mute); }
 .facts dd { margin: 2px 0 0; font-weight: 600; }
 
 /* forms */
-.form { display: grid; gap: 16px; }
+.form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.form > * { min-width: 0; }
 .form h3 { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 17px; font-weight: 600; }
 .form h3 svg { box-sizing: content-box; padding: 7px; border-radius: 10px; background: rgba(4, 20, 59, 0.06); color: var(--blue-ink); }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.two > * { min-width: 0; }
 .opt { font-weight: 500; color: var(--text-mute); }
 .field.locked { background: rgba(4, 20, 59, 0.04); }
 .field.locked input { color: var(--text-dim); cursor: not-allowed; }
 .field.bad { border-color: var(--danger); }
+.field input { min-width: 0; }
 .field input:-webkit-autofill,
 .field input:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0 40px #fff inset;
   -webkit-text-fill-color: currentColor;
   caret-color: currentColor;
 }
-.eye { display: grid; place-items: center; width: 32px; height: 32px; margin-right: -6px; background: none; border: 0; border-radius: 8px; color: var(--text-mute); }
+.eye { display: grid; place-items: center; flex: none; width: 32px; height: 32px; margin-right: -6px; background: none; border: 0; border-radius: 8px; color: var(--text-mute); }
 .eye:hover { color: var(--blue-ink); background: rgba(4, 20, 59, 0.06); }
-.rules { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--text-mute); }
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--text-mute); }
 .rules li { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 10px; background: rgba(4, 20, 59, 0.04); transition: background 0.15s, color 0.15s; }
 .rules li.ok { color: var(--green-ink); background: color-mix(in srgb, var(--green-ink) 10%, transparent); }
 .actions { display: flex; justify-content: flex-end; }
 .alert { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; font-size: 14px; color: #9f1239; background: rgba(217, 45, 74, 0.08); border: 1px solid rgba(217, 45, 74, 0.3); border-radius: 12px; }
 .spin { animation: spin 0.9s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
-@media (max-width: 640px) { .two, .rules { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .two, .rules { grid-template-columns: minmax(0, 1fr); }
+  .id-body { padding: 0 18px 18px; }
+  .photo-actions { padding-top: 0; }
+}
 </style>
