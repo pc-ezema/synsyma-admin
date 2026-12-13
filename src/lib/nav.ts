@@ -22,6 +22,7 @@ export const navGroups: NavGroup[] = [
       { to: '/reviews', label: 'Reviews', icon: Star, permission: 'reviews.view' },
       { to: '/promo-codes', label: 'Promo codes', icon: Tag, permission: 'promos.view' },
       { to: '/banners', label: 'Banners', icon: Image, permission: 'banners.view' },
+      { to: '/our-work', label: 'Before & after', icon: Image, permission: 'banners.view' },
       { to: '/booking-policy', label: 'Booking policy', icon: SlidersHorizontal, permission: 'bookings.manage' },
       { to: '/support', label: 'Support contacts', icon: LifeBuoy, permission: 'support.view' },
       { to: '/deletions', label: 'Deleted accounts', icon: UserMinus, permission: 'deletions.view' },

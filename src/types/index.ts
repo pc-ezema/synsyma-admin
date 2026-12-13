@@ -190,7 +190,11 @@ export interface PromoBanner {
   id: string; title: string; subtitle: string | null; image_url: string | null; link_type: BannerLink; link_value: string | null
   promo_code: string | null; starts_on: string | null; ends_on: string | null; sort_order: number; is_active: boolean
 }
-
+export interface OurWork {
+  id: string; title: string; service_id: string | null
+  before_url: string | null; after_url: string | null
+  sort_order: number; is_active: boolean
+}
 export type PayoutMethod = 'bank_transfer' | 'etransfer' | 'paypal' | 'other'
 export interface PayoutDetails {
   method: PayoutMethod; method_label: string; country: 'CA' | 'US' | 'GB' | null

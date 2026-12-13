@@ -36,6 +36,7 @@ const router = createRouter({
         { path: 'reviews', name: 'reviews', component: () => import('@/views/ReviewsView.vue'), meta: { title: 'Reviews', permission: 'reviews.view' } },
         { path: 'promo-codes', name: 'promo-codes', component: () => import('@/views/PromoCodesView.vue'), meta: { title: 'Promo codes', permission: 'promos.view' } },
         { path: 'banners', name: 'banners', component: () => import('@/views/BannersView.vue'), meta: { title: 'Banners', permission: 'banners.view' } },
+        { path: 'our-work', name: 'our-work', component: () => import('@/views/OurWork.vue'), meta: { title: 'Before & after', permission: 'banners.view' } },
         { path: 'payments', name: 'payments', component: () => import('@/views/PaymentsView.vue'), meta: { title: 'Payments', permission: 'bookings.view' } },
         { path: 'bookings/:id', name: 'booking', component: () => import('@/views/BookingDetailView.vue'), meta: { title: 'Booking', permission: 'bookings.view' } },
         { path: 'contractors', name: 'contractors', component: () => import('@/views/ContractorsView.vue'), meta: { title: 'Contractors', permission: 'contractors.view' } },
