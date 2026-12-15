@@ -38,6 +38,14 @@ const busy = ref(false)
 const approveHint = computed(() => (p.value && !p.value.verification.ready ? `Still needed: ${p.value.verification.missing.join(', ')}` : undefined))
 const chosenShifts = computed(() => SHIFT_OPTIONS.filter((o) => p.value?.shifts?.includes(o.key)))
 
+const workEligibilityLabel: Record<string, string> = {
+  canadian_citizen: 'Canadian citizenship',
+  permanent_resident: 'Permanent residency (PR)',
+  work_permit: 'Valid work permit',
+  study_permit: 'Valid study permit',
+  refugee_work_authorization: 'Refugee work authorization',
+}
+
 async function load() {
   loading.value = true; error.value = ''
   try { p.value = (await api.get<{ data: ContractorDetail }>(`/admin/contractors/${id}`)).data.data }
@@ -159,7 +167,10 @@ async function removeDoc(d: ContractorDoc) {
             <dt>Email</dt><dd><a :href="`mailto:${p.email}`">{{ p.email }}</a></dd>
             <dt>Phone</dt><dd><a :href="`tel:${p.phone}`">{{ p.phone }}</a></dd>
             <dt>Address</dt><dd>{{ p.address_line1 }}<br />{{ p.city }}, {{ p.region }} {{ p.postal_code }}<br />{{ countryName(p.country) }}</dd>
-            <dt>Tax number</dt><dd>{{ p.tax_number || 'Not given' }}</dd>
+            <dt>Tax number <small>(optional)</small></dt><dd>{{ p.tax_number || 'Not given' }}</dd>
+            <template v-if="p.type === 'individual' && p.country === 'CA'">
+              <dt>Work eligibility</dt><dd>{{ p.work_eligibility ? workEligibilityLabel[p.work_eligibility] ?? p.work_eligibility : 'Not given' }}</dd>
+            </template>
           </dl>
           <template v-if="p.about"><h3>About</h3><p class="about">{{ p.about }}</p></template>
         </section>

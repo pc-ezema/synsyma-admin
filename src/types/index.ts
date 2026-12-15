@@ -103,6 +103,7 @@ export interface ContractorDetail extends ContractorRow {
   areas: { id: string; country: CountryCode; region: string; city: string | null }[]
   documents: ContractorDoc[]
   id_type: 'passport' | 'drivers_licence' | 'national_id' | null
+  work_eligibility?: 'canadian_citizen' | 'permanent_resident' | 'work_permit' | 'study_permit' | 'refugee_work_authorization' | null
   social_links: Record<string, string> | null
   tax_ack_at: string | null
   background_consent_at: string | null

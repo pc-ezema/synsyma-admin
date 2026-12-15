@@ -5,20 +5,26 @@ export interface ContractorFormState {
   type: ContractorType; name: string; contact_name: string; email: string; phone: string
   country: CountryCode; address_line1: string; city: string; region: string; postal_code: string
   shifts: ShiftKey[]
+  work_eligibility: string // only used for individuals in Canada
   tax_number: string; about: string; category_ids: string[]; areas: { region: string; city: string }[]
 }
 
 export const blankContractorForm = (): ContractorFormState => ({
   type: 'company', name: '', contact_name: '', email: '', phone: '', country: 'CA', address_line1: '', city: '', region: '',
   postal_code: '', tax_number: '', about: '', category_ids: [], areas: [], shifts: [],
+  work_eligibility: '',
 })
 
 export const formFromContractor = (p: ContractorDetail): ContractorFormState => ({
   type: p.type, name: p.name, contact_name: p.contact_name, email: p.email, phone: p.phone, country: p.country,
   address_line1: p.address_line1, city: p.city, region: p.region, postal_code: p.postal_code, tax_number: p.tax_number ?? '',
   shifts: p.shifts ?? [],
+  work_eligibility: p.work_eligibility ?? '',
   about: p.about ?? '', category_ids: p.categories.map((c) => c.id), areas: p.areas.map((a) => ({ region: a.region, city: a.city ?? '' })),
 })
+
+/** Proof of work eligibility is only asked of individuals in Canada. */
+export const needsEligibility = (f: ContractorFormState) => f.type === 'individual' && f.country === 'CA'
 
 export function validateContractorForm(f: ContractorFormState): Record<string, string> {
   const e: Record<string, string> = {}
@@ -32,6 +38,7 @@ export function validateContractorForm(f: ContractorFormState): Record<string, s
   if (!postalOk(f.country, f.postal_code)) e.postal_code = 'Enter a valid code for this country.'
   if (!f.category_ids.length) e.category_ids = 'Choose at least one service category.'
   if (f.areas.some((a) => a.city.trim() && !a.region)) e.areas = 'Choose the province or state for each area.'
+  if (needsEligibility(f) && !f.work_eligibility) e.work_eligibility = 'Choose your work eligibility.'
   return e
 }
 
@@ -43,6 +50,7 @@ export function contractorBody(f: ContractorFormState): Record<string, unknown> 
     tax_number: f.tax_number.trim() || null, about: f.about.trim() || null, category_ids: f.category_ids,
     areas: f.areas.filter((a) => a.region).map((a) => ({ region: a.region, city: a.city.trim() || null })),
     shifts: f.type === 'individual' ? f.shifts : [], // only individuals have shifts
+    work_eligibility: needsEligibility(f) ? f.work_eligibility : null,
   }
 }
 

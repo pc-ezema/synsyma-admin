@@ -26,7 +26,7 @@ const v = computed(() => props.contractor.verification)
 const checklist = computed(() => [
   { ok: v.value.checks.id, label: 'Government-approved photo ID on file' },
   ...(props.contractor.type === 'individual' ? [{ ok: v.value.checks.cv, label: 'CV on file' }] : []),
-  { ok: v.value.checks.tax_ack, label: 'Agreed to handle their own taxes' },
+  { ok: v.value.checks.tax_ack, label: 'Agreed to handle their own taxes (optional)' },
   { ok: v.value.checks.background_consent, label: 'Consented to a background check' },
   { ok: v.value.checks.background_check, label: 'Background check passed' },
 ])
@@ -84,7 +84,7 @@ async function record(field: 'tax_ack' | 'background_consent', what: string) {
 
     <h3>Agreements</h3>
     <dl>
-      <dt>Taxes</dt>
+      <dt>Taxes <small>(optional)</small></dt>
       <dd>
         <template v-if="contractor.tax_ack_at">Agreed {{ formatDateTime(contractor.tax_ack_at) }} <small>({{ contractor.consent_source === 'admin' ? 'recorded by admin' : 'by the contractor' }})</small></template>
         <template v-else>Not recorded <button v-if="canUpdate" type="button" class="btn btn-ghost btn-sm" :disabled="!!saving" @click="record('tax_ack', 'the tax agreement')">Record it</button></template>
@@ -145,7 +145,7 @@ async function record(field: 'tax_ack' | 'background_consent', what: string) {
 .check li { display: flex; align-items: center; gap: 8px; color: var(--text-mute); }
 .check li.ok { color: var(--text); } .check li.ok svg { color: var(--emerald, #00b32c); }
 dl { display: grid; grid-template-columns: 130px 1fr; gap: 10px 14px; margin: 0; }
-dt { color: var(--text-mute); font-size: 14px; } dd { margin: 0; } dd small { color: var(--text-mute); }
+dt { color: var(--text-mute); font-size: 14px; } dd { margin: 0; } dt small, dd small { color: var(--text-mute); }
 .sl { margin-top: 10px; }
 .hint, .muted { margin-top: 6px; font-size: 13.5px; color: var(--text-mute); }
 .links { list-style: none; margin: 8px 0 0; padding: 0; display: flex; gap: 12px; flex-wrap: wrap; }

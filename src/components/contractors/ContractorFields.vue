@@ -6,6 +6,15 @@ import AddressSearch from '@/components/ui/AddressSearch.vue'
 import { resetRegions, SHIFT_OPTIONS, type ContractorFormState } from '@/lib/contractors'
 import type { ShiftKey } from '@/types'
 
+/** Same choices and values as the public sign-up page. */
+const WORK_ELIGIBILITY = [
+  { value: 'canadian_citizen', label: 'Canadian citizenship' },
+  { value: 'permanent_resident', label: 'Permanent residency (PR)' },
+  { value: 'work_permit', label: 'Valid work permit' },
+  { value: 'study_permit', label: 'Valid study permit' },
+  { value: 'refugee_work_authorization', label: 'Refugee work authorization' },
+]
+
 /** The fields both the admin form and the public sign-up form share. */
 const form = defineModel<ContractorFormState>({ required: true })
 defineProps<{ errors: Record<string, string>; categories: { id: string; name: string }[]; idp: string }>()
@@ -140,6 +149,15 @@ function toggleShift(k: ShiftKey) {
       </div>
       <p v-if="errors.shifts" class="err-text">{{ errors.shifts }}</p>
     </fieldset>
+
+    <div v-if="form.type === 'individual' && form.country === 'CA'">
+      <label class="label" :for="`${idp}-eligibility`">Proof of work eligibility</label>
+      <select :id="`${idp}-eligibility`" v-model="form.work_eligibility" class="select" :class="{ invalid: errors.work_eligibility }">
+        <option value="" disabled>Choose</option>
+        <option v-for="w in WORK_ELIGIBILITY" :key="w.value" :value="w.value">{{ w.label }}</option>
+      </select>
+      <p v-if="errors.work_eligibility" class="err-text">{{ errors.work_eligibility }}</p>
+    </div>
 
     <div>
       <label class="label" :for="`${idp}-about`">About <span class="opt">(optional)</span></label>
