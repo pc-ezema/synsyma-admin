@@ -9,14 +9,14 @@ import { toast } from '@/composables/useToast'
 import { useAuthStore } from '@/stores/auth'
 import { formatDateTime } from '@/lib/format'
 import { countryName } from '@/lib/regions'
-import { fileSize, kindLabel, SHIFT_OPTIONS, statusLabel, statusPill } from '@/lib/contractors'
+import { fileSize, ID_TYPE_OPTIONS, kindLabel, SHIFT_OPTIONS, statusLabel, statusPill } from '@/lib/contractors'
 import Modal from '@/components/ui/Modal.vue'
 import ContractorEditModal from '@/components/contractors/ContractorEditModal.vue'
 import ContractorVerificationCard from '@/components/contractors/ContractorVerificationCard.vue'
 import PayoutDetailsCard from '@/components/payouts/PayoutDetailsCard.vue'
 import ContractorEarningsCard from '@/components/payouts/ContractorEarningsCard.vue'
 import ContractorRatingCard from '@/components/reviews/ContractorRatingCard.vue'
-import type { DocKind, ContractorDetail, ContractorDoc, ServiceCategory } from '@/types'
+import type { DocKind, ContractorDetail, ContractorDoc, IdType, ServiceCategory } from '@/types'
 
 const route = useRoute()
 const router = useRouter()
@@ -48,7 +48,7 @@ const workEligibilityLabel: Record<string, string> = {
 
 async function load() {
   loading.value = true; error.value = ''
-  try { p.value = (await api.get<{ data: ContractorDetail }>(`/admin/contractors/${id}`)).data.data }
+  try { p.value = (await api.get<{ data: ContractorDetail }>(`/admin/contractors/${id}`)).data.data; upload.idType = p.value.id_type ?? '' }
   catch (e) { error.value = parseError(e, "Couldn't load this contractor.").message } finally { loading.value = false }
 }
 async function loadCategories() {
@@ -94,8 +94,12 @@ async function remove() {
 }
 
 // ---- documents ----
-const upload = reactive({ kind: 'id' as DocKind, busy: false })
+const upload = reactive({ kind: 'id' as DocKind, idType: '' as '' | IdType, busy: false })
 const fileInput = ref<HTMLInputElement | null>(null)
+function chooseFile() {
+  if (upload.kind === 'id' && !upload.idType) { toast.error('Choose which government ID you are uploading first.'); return }
+  fileInput.value?.click()
+}
 async function onFile(e: Event) {
   const input = e.target as HTMLInputElement
   const f = input.files?.[0]; input.value = ''
@@ -103,7 +107,14 @@ async function onFile(e: Event) {
   if (f.size > 5 * 1024 * 1024) { toast.error('The file must be 5 MB or smaller.'); return }
   const fd = new FormData(); fd.append('kind', upload.kind); fd.append('file', f)
   upload.busy = true
-  try { await api.post(`/admin/contractors/${id}/documents`, fd); toast.success('Document added.'); await load() }
+  try {
+    await api.post(`/admin/contractors/${id}/documents`, fd)
+    // Record which ID this is, so it shows on the contractor's page.
+    if (upload.kind === 'id' && upload.idType && upload.idType !== p.value?.id_type) {
+      await api.patch(`/admin/contractors/${id}/verification`, { id_type: upload.idType })
+    }
+    toast.success('Document added.'); await load()
+  }
   catch (err) { toast.error(parseError(err, "The file couldn't be uploaded.").message) } finally { upload.busy = false }
 }
 async function fetchDoc(d: ContractorDoc): Promise<string> {
@@ -207,7 +218,8 @@ async function removeDoc(d: ContractorDoc) {
             <h2>Documents</h2>
             <div v-if="canUpdate" class="up">
               <select v-model="upload.kind" class="select" aria-label="Document type"><option v-for="(l, k) in kindLabel" :key="k" :value="k">{{ l }}</option></select>
-              <button type="button" class="btn btn-ghost btn-sm" :disabled="upload.busy" @click="fileInput?.click()"><Loader2 v-if="upload.busy" :size="15" class="spin" /><Upload v-else :size="15" /> Add file</button>
+              <select v-if="upload.kind === 'id'" v-model="upload.idType" class="select" aria-label="Which government ID"><option value="">Which ID?</option><option v-for="o in ID_TYPE_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option></select>
+              <button type="button" class="btn btn-ghost btn-sm" :disabled="upload.busy" @click="chooseFile"><Loader2 v-if="upload.busy" :size="15" class="spin" /><Upload v-else :size="15" /> Add file</button>
               <input ref="fileInput" type="file" :accept="upload.kind === 'cv' ? 'application/pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document' : 'image/jpeg,image/png,application/pdf'" class="sr-only" tabindex="-1" @change="onFile" />
             </div>
           </div>
