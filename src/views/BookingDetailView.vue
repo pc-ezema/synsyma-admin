@@ -378,11 +378,11 @@ async function saveNotes() {
       <Modal :open="ph.open" :title="`Photo ${ph.i + 1} of ${b.photos?.length ?? 0}`" :width="900" @close="ph.open = false">
         <div v-if="b.photos?.length" class="viewer">
           <button v-if="b.photos.length > 1" type="button" class="vnav" aria-label="Previous photo" @click="stepPhoto(-1)"><ChevronLeft :size="22" /></button>
-          <img :src="b.photos[ph.i]?.url" :alt="`Job photo ${ph.i + 1}`">
+          <img :src="b.photos?.[ph.i]?.url" :alt="`Job photo ${ph.i + 1}`">
           <button v-if="b.photos.length > 1" type="button" class="vnav" aria-label="Next photo" @click="stepPhoto(1)"><ChevronRight :size="22" /></button>
         </div>
         <template #footer>
-          <a v-if="b.photos?.[ph.i]" class="btn btn-ghost" :href="b.photos[ph.i].url" target="_blank" rel="noopener">Open original</a>
+          <a v-if="b.photos?.[ph.i]" class="btn btn-ghost" :href="b.photos?.[ph.i]?.url" target="_blank" rel="noopener">Open original</a>
           <button type="button" class="btn btn-ghost" @click="ph.open = false">Close</button>
         </template>
       </Modal>
