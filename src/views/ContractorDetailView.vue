@@ -168,6 +168,7 @@ async function removeDoc(d: ContractorDoc) {
             <dt>Phone</dt><dd><a :href="`tel:${p.phone}`">{{ p.phone }}</a></dd>
             <dt>Address</dt><dd>{{ p.address_line1 }}<br />{{ p.city }}, {{ p.region }} {{ p.postal_code }}<br />{{ countryName(p.country) }}</dd>
             <dt>Tax number <small>(optional)</small></dt><dd>{{ p.tax_number || 'Not given' }}</dd>
+            <dt>Government ID</dt><dd>{{ p.id_type_label || 'Not given' }}</dd>
             <template v-if="p.type === 'individual' && p.country === 'CA'">
               <dt>Work eligibility</dt><dd>{{ p.work_eligibility ? workEligibilityLabel[p.work_eligibility] ?? p.work_eligibility : 'Not given' }}</dd>
             </template>
@@ -214,7 +215,7 @@ async function removeDoc(d: ContractorDoc) {
           <ul v-else class="docs">
             <li v-for="d in p.documents" :key="d.id">
               <FileText :size="20" class="fi" aria-hidden="true" />
-              <div class="dn"><strong>{{ kindLabel[d.kind] }}</strong><small>{{ d.original_name }} · {{ fileSize(d.size) }}</small></div>
+              <div class="dn"><strong>{{ kindLabel[d.kind] }}<template v-if="d.kind === 'id' && p.id_type_label"> · {{ p.id_type_label }}</template></strong><small>{{ d.original_name }} · {{ fileSize(d.size) }}</small></div>
               <span v-if="d.verified" class="pill green"><BadgeCheck :size="12" /> Checked</span>
               <div class="dact">
                 <button v-if="!['id', 'cv'].includes(d.kind) || canVerify" type="button" class="icon-btn" :aria-label="`Open ${d.original_name}`" @click="openDoc(d)"><ExternalLink :size="16" /></button>
