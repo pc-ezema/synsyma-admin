@@ -210,7 +210,7 @@ async function removeDoc(d: ContractorDoc) {
               <input ref="fileInput" type="file" :accept="upload.kind === 'cv' ? 'application/pdf,.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document' : 'image/jpeg,image/png,application/pdf'" class="sr-only" tabindex="-1" @change="onFile" />
             </div>
           </div>
-          <p v-if="!p.documents.length" class="muted">No documents uploaded. A government-approved photo ID is required before approval.</p>
+          <p v-if="!p.documents.length" class="muted">No documents uploaded. A government-approved ID is required before approval.</p>
           <ul v-else class="docs">
             <li v-for="d in p.documents" :key="d.id">
               <FileText :size="20" class="fi" aria-hidden="true" />

@@ -7,11 +7,11 @@ import { confirm } from '@/composables/useConfirm'
 import { toast } from '@/composables/useToast'
 import { formatDateTime } from '@/lib/format'
 import type { ContractorDetail } from '@/types'
+import { ID_TYPE_OPTIONS } from '@/lib/contractors'
 
 const props = defineProps<{ contractor: ContractorDetail; canUpdate: boolean; canVerify: boolean }>()
 const emit = defineEmits<{ (e: 'updated', c: ContractorDetail): void }>()
 
-const idTypes: Record<string, string> = { passport: 'Passport', drivers_licence: "Driver's licence", national_id: 'National ID card' }
 const bgLabels: Record<string, string> = { not_started: 'Not started', in_progress: 'In progress', passed: 'Passed', failed: 'Failed' }
 const bgPill: Record<string, string> = { not_started: '', in_progress: 'amber', passed: 'green', failed: 'red' }
 const socials: { key: string; label: string; placeholder: string }[] = [
@@ -24,7 +24,7 @@ const socials: { key: string; label: string; placeholder: string }[] = [
 
 const v = computed(() => props.contractor.verification)
 const checklist = computed(() => [
-  { ok: v.value.checks.id, label: 'Government-approved photo ID on file' },
+  { ok: v.value.checks.id, label: 'Government-approved ID on file' },
   ...(props.contractor.type === 'individual' ? [{ ok: v.value.checks.cv, label: 'CV on file' }] : []),
   { ok: v.value.checks.tax_ack, label: 'Agreed to handle their own taxes (optional)' },
   { ok: v.value.checks.background_consent, label: 'Consented to a background check' },
@@ -98,10 +98,10 @@ async function record(field: 'tax_ack' | 'background_consent', what: string) {
 
     <template v-if="canUpdate">
       <h3>ID and social links</h3>
-      <label class="label" for="idt">ID type</label>
+      <label class="label" for="idt">Government-approved ID</label>
       <select id="idt" v-model="form.id_type" class="select">
         <option value="">Not given</option>
-        <option v-for="(l, k) in idTypes" :key="k" :value="k">{{ l }}</option>
+        <option v-for="o in ID_TYPE_OPTIONS" :key="o.value" :value="o.value">{{ o.label }}</option>
       </select>
       <p class="hint">The ID file itself is under Documents below{{ canVerify ? '' : '. Only admins with ID access can open it' }}.</p>
 

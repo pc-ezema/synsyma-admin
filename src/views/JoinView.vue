@@ -33,7 +33,7 @@ onMounted(async () => {
 })
 
 const docSlots = computed(() => [
-  { key: 'id' as const, label: form.value.type === 'individual' ? 'Photo ID (required)' : 'Photo ID of the owner (optional)' },
+  { key: 'id' as const, label: form.value.type === 'individual' ? 'Government-approved ID (required)' : 'Government-approved ID of the owner (required)' },
   { key: 'insurance' as const, label: 'Insurance certificate (optional)' },
   { key: 'licence' as const, label: 'Business licence (optional)' },
 ])
@@ -50,7 +50,7 @@ function pick(key: 'id' | 'insurance' | 'licence', e: Event) {
 async function submit() {
   if (sending.value) return
   const e = validateContractorForm(form.value)
-  if (form.value.type === 'individual' && !files.id) e.documents = 'Upload a photo ID.'
+  if (form.value.type === 'individual' && !files.id) e.documents = 'Upload a Government-approved Photo ID.'
   if (!agreed.value) e.agreed = 'Please confirm the details are correct.'
   errors.value = e; error.value = ''
   if (Object.keys(e).some((k) => e[k])) { document.querySelector('.err-text')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); return }

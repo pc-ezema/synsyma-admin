@@ -102,7 +102,8 @@ export interface ContractorDetail extends ContractorRow {
   categories: { id: string; name: string }[]
   areas: { id: string; country: CountryCode; region: string; city: string | null }[]
   documents: ContractorDoc[]
-  id_type: 'passport' | 'drivers_licence' | 'national_id' | null
+  id_type: IdType | null
+  id_type_label?: string | null
   work_eligibility?: 'canadian_citizen' | 'permanent_resident' | 'work_permit' | 'study_permit' | 'refugee_work_authorization' | null
   social_links: Record<string, string> | null
   tax_ack_at: string | null
@@ -115,6 +116,9 @@ export interface ContractorDetail extends ContractorRow {
   shifts?: ShiftKey[]
   verification: { ready: boolean; missing: string[]; checks: { id: boolean; cv: boolean; tax_ack: boolean; background_consent: boolean; background_check: boolean } }
 }
+export type IdType =
+  | 'passport' | 'drivers_licence' | 'national_id' | 'citizenship_certificate'
+  | 'pr_card' | 'study_permit' | 'work_permit' | 'refugee_clearance'
 export type ShiftKey = 'morning' | 'evening' | 'overnight'
 export interface ContractorSummary { pending: number; approved: number; suspended: number; rejected: number; total: number }
 export interface ContractorCampaign { id: string; name: string; code: string; scans: number; signups: number; is_active: boolean; created_at: string }
@@ -156,6 +160,8 @@ export interface BookingDetail extends BookingRow {
   extra_hours: number; reschedule_count: number
   cancel_quote: CancelQuote | null; refundable: number
   events: BookingEventRow[]
+  photos?: { id: string; url: string }[]
+  photos_confirmed_at?: string | null
 }
 
 export type QuoteState = 'requested' | 'sent' | 'expired' | 'accepted' | 'closed'

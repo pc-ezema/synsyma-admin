@@ -1,4 +1,4 @@
-import type { CountryCode, DocKind, ContractorDetail, ShiftKey, ContractorStatus, ContractorType } from '@/types'
+import type { CountryCode, DocKind, ContractorDetail, ShiftKey, ContractorStatus, ContractorType, IdType } from '@/types'
 import { postalOk, regionsFor } from './regions'
 
 export interface ContractorFormState {
@@ -63,11 +63,21 @@ export function resetRegions(f: ContractorFormState) {
 
 export const statusLabel: Record<ContractorStatus, string> = { pending: 'Pending', approved: 'Approved', suspended: 'Suspended', rejected: 'Rejected' }
 export const statusPill: Record<ContractorStatus, string> = { pending: '', approved: 'green', suspended: 'grey', rejected: 'red' }
-export const kindLabel: Record<DocKind, string> = { id: 'Photo ID', cv: 'CV', insurance: 'Insurance', licence: 'Licence', other: 'Other' }
+export const kindLabel: Record<DocKind, string> = { id: 'Government ID', cv: 'CV', insurance: 'Insurance', licence: 'Licence', other: 'Other' }
 export const fileSize = (n: number) => (n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`)
 
 export const SHIFT_OPTIONS: { key: ShiftKey; label: string; time: string }[] = [
   { key: 'morning', label: 'Morning shift', time: '7:00 AM - 3:00 PM' },
   { key: 'evening', label: 'Evening shift', time: '3:00 PM - 11:00 PM' },
   { key: 'overnight', label: 'Overnight shift', time: '11:00 PM - 7:00 AM' },
+]
+export const ID_TYPE_OPTIONS: { value: IdType; label: string }[] = [
+  { value: 'passport', label: 'Passport' },
+  { value: 'drivers_licence', label: "Driver's licence" },
+  { value: 'national_id', label: 'National ID card' },
+  { value: 'citizenship_certificate', label: 'Citizenship certificate' },
+  { value: 'pr_card', label: 'PR card (permanent resident)' },
+  { value: 'study_permit', label: 'Study permit' },
+  { value: 'work_permit', label: 'Work permit' },
+  { value: 'refugee_clearance', label: 'Refugee clearance' },
 ]

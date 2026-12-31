@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { AlertCircle, AlertTriangle, ArrowLeft, Loader2, MapPin, Phone, User } from 'lucide-vue-next'
+import { AlertCircle, AlertTriangle, ArrowLeft, ChevronLeft, ChevronRight, Loader2, MapPin, Phone, User } from 'lucide-vue-next'
 import { api } from '@/lib/api'
 import { parseError } from '@/lib/errors'
 import { confirm } from '@/composables/useConfirm'
@@ -181,6 +181,14 @@ async function submitAssign() {
   } catch (e) { assign.error = parseError(e).message } finally { assign.saving = false }
 }
 
+// ---- job photos (from the customer) ----
+const ph = reactive({ open: false, i: 0 })
+function openPhoto(i: number) { Object.assign(ph, { open: true, i }) }
+function stepPhoto(d: number) {
+  const n = b.value?.photos?.length ?? 0
+  if (n) ph.i = (ph.i + d + n) % n
+}
+
 // ---- private notes ----
 async function saveNotes() {
   savingNotes.value = true
@@ -273,6 +281,16 @@ async function saveNotes() {
           </dl>
         </section>
 
+        <section v-if="b.photos?.length" class="card box wide">
+          <h2>Photos from the customer <span class="muted">({{ b.photos.length }})</span></h2>
+          <div class="photos">
+            <button v-for="(p, i) in b.photos" :key="p.id" type="button" class="ph" :aria-label="`Open photo ${i + 1} of ${b.photos.length}`" @click="openPhoto(i)">
+              <img :src="p.url" :alt="`Job photo ${i + 1}`" loading="lazy">
+            </button>
+          </div>
+          <p v-if="b.photos_confirmed_at" class="muted hint">The customer confirmed these photos are current, accurate and a true representation of the job on {{ formatDateTime(b.photos_confirmed_at) }}.</p>
+        </section>
+
         <section class="card box">
           <h2>Price</h2>
           <dl>
@@ -356,6 +374,18 @@ async function saveNotes() {
           </ol>
         </section>
       </div>
+
+      <Modal :open="ph.open" :title="`Photo ${ph.i + 1} of ${b.photos?.length ?? 0}`" :width="900" @close="ph.open = false">
+        <div v-if="b.photos?.length" class="viewer">
+          <button v-if="b.photos.length > 1" type="button" class="vnav" aria-label="Previous photo" @click="stepPhoto(-1)"><ChevronLeft :size="22" /></button>
+          <img :src="b.photos[ph.i]?.url" :alt="`Job photo ${ph.i + 1}`">
+          <button v-if="b.photos.length > 1" type="button" class="vnav" aria-label="Next photo" @click="stepPhoto(1)"><ChevronRight :size="22" /></button>
+        </div>
+        <template #footer>
+          <a v-if="b.photos?.[ph.i]" class="btn btn-ghost" :href="b.photos[ph.i].url" target="_blank" rel="noopener">Open original</a>
+          <button type="button" class="btn btn-ghost" @click="ph.open = false">Close</button>
+        </template>
+      </Modal>
 
       <Modal :open="assign.open" title="Assign a contractor" :width="560" @close="assign.open = false">
         <div v-if="assign.loading"><span v-for="i in 3" :key="i" class="skeleton" style="height: 56px; margin-bottom: 10px" /></div>
@@ -502,4 +532,12 @@ dd a, .lnk { color: var(--blue-ink); text-decoration: none; } dd a:hover, .lnk:h
 .spin { animation: spin 0.9s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
 .pre { white-space: pre-wrap; line-height: 1.5; }
 .hint { margin-top: 12px; }
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.ph { padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; aspect-ratio: 1; background: var(--bg, #f4f6fa); cursor: zoom-in; }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ph:hover { border-color: var(--blue); }
+.viewer { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.viewer img { max-width: 100%; max-height: 70vh; border-radius: 10px; object-fit: contain; }
+.vnav { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: #fff; }
+.vnav:hover { border-color: var(--blue); color: var(--blue-ink); }
 </style>
